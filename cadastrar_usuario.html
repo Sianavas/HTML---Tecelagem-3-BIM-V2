@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Criar Conta</title>
+<link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+
+    <img src="img/logo.png" class="logo">
+
+<h2>Novo Usuário</h2>
+
+<input type="text" id="novoUsuario" placeholder="Usuário">
+<input type="password" id="novaSenha" placeholder="Senha">
+
+<button onclick="cadastrar()">Cadastrar</button>
+
+<script>
+function cadastrar(){
+    fetch('api/cadastrar_usuario.php',{
+        method:'POST',
+        headers:{'Content-Type':'application/json'},
+        body: JSON.stringify({
+            usuario: document.getElementById('novoUsuario').value,
+            senha: document.getElementById('novaSenha').value
+        })
+    })
+    .then(r=>r.json())
+    .then(d=>{
+        if(d.ok){
+            alert("Usuário criado!");
+            window.location='login.html';
+        }else{
+            alert(d.erro);
+        }
+    });
+}
+</script>
+
+</body>
+</html>

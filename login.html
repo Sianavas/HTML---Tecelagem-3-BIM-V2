@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Login</title>
+    <link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+
+    <img src="img/logo.png" class="logo">
+<h2>Login</h2>
+
+<input type="text" id="usuario" placeholder="Usuário">
+<input type="password" id="senha" placeholder="Senha">
+
+<button onclick="logar()">Entrar</button>
+<button onclick="window.location='cadastrar_usuario.html'">
+    Criar Conta
+</button>
+
+<script>
+function logar(){
+    fetch('api/login.php',{
+        method:'POST',
+        headers:{ 'Content-Type':'application/json' },
+        body: JSON.stringify({
+            usuario: document.getElementById('usuario').value,
+            senha: document.getElementById('senha').value
+        })
+    })
+    .then(r => r.json())
+    .then(d => {
+        if(d.ok){
+            window.location='index.html';
+        }else{
+            alert("Login inválido");
+        }
+    });
+}
+</script>
+
+</body>
+</html>

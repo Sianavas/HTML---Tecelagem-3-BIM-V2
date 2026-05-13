@@ -1,0 +1,55 @@
+<?php
+session_start();
+
+if(!isset($_SESSION['usuario'])){
+    header("Location: login.html");
+    exit;
+}
+?>
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Margareth Tech</title>
+
+<link rel="stylesheet" href="css/estilo.css">
+</head>
+
+<body>
+
+<!-- LOGO -->
+<img src="img/logo.png" class="logo">
+
+<!-- MENU -->
+<nav>
+    <a href="index.html">Home</a>
+    <a href="produtos.html">Produtos</a>
+    <a href="cadastro.html">Cadastrar Produtos</a>
+    <!--<a href="carrinho.html">Carrinho</a> aqui-->
+        <a href="contato.html">Contato</a>
+</nav>
+
+<!-- CONTEÚDO -->
+<div class="container">
+
+    <!-- TEXTO -->
+    <div class="texto">
+        <h2>Bem vindos<h2>
+
+        <h2>Margareth TECH é referência em<br>uniformes personalizados para sua empresa , desde uso para o dia a dia ou para eventos e podemos fabrica-los sob medida, personalizados com o logo da sua empresa.</h2>
+        <h1><br><br></h1>
+
+        
+
+        
+    </div>
+
+    <!-- IMAGEM TECIDOS -->
+    <div class="imagem">
+        <img src="img/tecidos.jpg">
+    </div>
+
+</div>
+
+</body>
+</html>

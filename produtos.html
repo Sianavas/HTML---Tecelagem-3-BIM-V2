@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Produtos</title>
+<link rel="stylesheet" href="css/estilo.css">
+
+
+
+</head>
+
+<body>
+
+<nav>
+    <a href="index.html">Home</a>
+    <a href="produtos.html">Produtos</a>
+    <a href="cadastro.html">Cadastrar Produtos</a>
+    <!--<a href="carrinho.html">Carrinho</a> aqui--> 
+    <a href="contato.html">Contato</a>
+</nav>
+
+<div class="container">
+
+    <h2>Nossos Produtos</h2>
+
+    <div class="produtos" id="listaProdutos"></div>
+
+</div>
+
+<script>
+fetch('http://localhost/tecelagem/api/listar_produtos.php')
+.then(res => res.json())
+.then(produtos => {
+
+    let html = "";
+
+    produtos.forEach((p, index) => {
+
+        html += `
+        <div class="card-produto">
+            <h3>${p.tipo}</h3>
+            <p>${p.descricao}</p>
+            <p>${p.tamanho}<p>
+            <p class="preco">R$ ${parseFloat(p.preco).toFixed(2)}</p>
+
+             
+             <!-- <button onclick="mostrarQtd(${index})">Comprar</button> aqui-->
+             
+
+            <div class="qtd-box" id="qtd-${index}">
+                <input type="number" id="input-${index}" value="1" min="1">
+                <input type="file" id="logo-${index}" accept="image/png" hidden>
+                <button onclick="document.getElementById('logo-${index}').click()">
+                    Personalizar com seu Logo
+                </button>
+
+                 <button onclick='comprar(${index}, ${JSON.stringify(p)})'>
+                    Confirmar
+                 </button> -->
+            </div>
+        </div>
+        `;
+    });
+
+    document.getElementById('listaProdutos').innerHTML = html;
+
+    window.lista = produtos;
+});
+
+function mostrarQtd(i){
+    let box = document.getElementById('qtd-' + i);
+    box.style.display = box.style.display === 'block' ? 'none' : 'block';
+}
+
+function comprar(i, produto){
+    let qtd = parseInt(document.getElementById('input-' + i).value);
+    let fileInput = document.getElementById('logo-' + i);
+    let file = fileInput.files[0];
+
+    if (!qtd || qtd <= 0) {
+        alert("Digite uma quantidade válida!");
+        return;
+    }
+
+    let formData = new FormData();
+
+    formData.append("produto_id", produto.id);
+    formData.append("descricao", produto.descricao);
+    formData.append("tamanho", produto.tamanho);
+    formData.append("preco", produto.preco);
+    formData.append("quantidade", qtd);
+
+    if(file){
+        formData.append("logo", file);
+    }
+
+    fetch('http://localhost/tecelagem/api/adicionar_carrinho.php', {
+        method: 'POST',
+        body: formData
+    })
+    .then(res => res.json())
+    .then(data => {
+        if(data.ok){
+            alert("🛒 Produto adicionado ao carrinho!");
+            location.reload();
+        } else {
+            alert("Erro: " + data.erro);
+        }
+    })
+    .catch(err => {
+        alert("Erro ao enviar");
+        console.error(err);
+    });
+}
+</script>
+
+</body>
+</html>

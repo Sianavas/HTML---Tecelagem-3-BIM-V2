@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Contato</title>
+
+<link rel="stylesheet" href="css/estilo.css">
+
+<style>
+/* CONTAINER PRINCIPAL */
+.contato-container {
+    display: flex;
+    gap: 40px;
+    justify-content: center;
+    align-items: flex-start;
+    margin-top: 120px;
+    flex-wrap: wrap;
+}
+
+/* BLOCO INFORMAÇÕES */
+.info-box {
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    width: 300px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+}
+
+.info-box strong {
+    display: block;
+    margin-bottom: 5px;
+}
+
+/* FORMULÁRIO */
+.form-box {
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    width: 350px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+}
+
+.form-box h2 {
+    text-align: center;
+    color: #2c7be5;
+    margin-bottom: 15px;
+}
+
+.form-group {
+    margin-bottom: 12px;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 8px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+}
+
+/* BOTÃO */
+button {
+    background: #2c7be5;
+    color: white;
+    padding: 10px;
+    border: none;
+    border-radius: 6px;
+    width: 100%;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #1a5dc9;
+}
+
+/* MENSAGEM */
+#msg {
+    margin-top: 10px;
+    text-align: center;
+    font-weight: bold;
+}
+</style>
+
+</head>
+
+<body>
+
+<!-- MENU -->
+<nav>
+    <a href="index.html">Home</a>
+    <a href="produtos.html">Produtos</a>
+    <a href="cadastro.html">Cadastrar Produtos</a>
+    <!--<a href="carrinho.html">Carrinho</a> aqui-->
+    <a href="contato.html">Contato</a>
+</nav>
+
+<div class="contato-container">
+
+    <!-- INFORMAÇÕES -->
+    <div class="info-box">
+        <div>
+            <strong>📧 Contato Rápido</strong><br>
+            MargarethTech.com.br<br>
+            55 1199456234
+        </div>
+
+        <br>
+
+        <div>
+            <strong>📍 Endereço</strong><br>
+            Av. Nações Unidas, 2007<br>
+            São Paulo - SP CEP 04976-864
+        </div>
+    </div>
+
+    <!-- FORMULÁRIO -->
+    <div class="form-box">
+        <h2>Solicitar Orçamento</h2>
+
+        <form id="formContato">
+
+            <div class="form-group">
+                <input type="text" id="nome" placeholder="Seu nome" required>
+            </div>
+
+            <div class="form-group">
+                <input type="tel" id="telefone" placeholder="Telefone" required>
+            </div>
+
+            <div class="form-group">
+                <input type="email" id="email" placeholder="E-mail" required>
+            </div>
+
+            <button type="submit">Enviar</button>
+
+        </form>
+
+        <div id="msg"></div>
+    </div>
+
+</div>
+<h1><br><br></h1>
+<script>
+document.getElementById('formContato').addEventListener('submit', function(e){
+    e.preventDefault();
+
+    let nome = document.getElementById('nome').value;
+    let telefone = document.getElementById('telefone').value;
+    let email = document.getElementById('email').value;
+
+    // 🔥 Simulação (depois pode ligar numa API)
+    document.getElementById('msg').innerText = "✅ Solicitação enviada com sucesso!";
+    document.getElementById('msg').style.color = "green";
+   
+    // limpar form
+    document.getElementById('formContato').reset();
+});
+</script>
+
+</body>
+</html>

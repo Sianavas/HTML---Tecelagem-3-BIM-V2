@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Cadastrar Produto</title>
+
+
+<link rel="stylesheet" href="css/estilo.css">
+
+
+</head>
+
+<body>
+
+<nav>
+    <a href="index.html">Home</a>
+    <a href="produtos.html">Produtos</a>
+    <a href="cadastro.html">Cadastrar Produtos</a>
+    <!--<a href="carrinho.html">Carrinho</a> aqui-->
+    <a href="contato.html">Contato</a>
+</nav>
+
+<div class="container">
+
+    <div class="card">
+        <h2>Cadastrar Produto</h2>
+
+        <form id="formProduto">
+
+            <div class="form-group">
+                <label>Código</label>
+                <input id="codigo" required>
+            </div>
+
+            <div class="form-group">
+                <label>Tipo</label>
+                <input id="tipo" required>
+            </div>
+
+            <div class="form-group">
+                <label>Descrição</label>
+                <textarea id="descricao" required></textarea>
+            </div>
+
+            <div class="form-group">
+                <label>Tamanho</label>
+                <input id="tamanho" placeholder="P, M, G" required>
+            </div>
+
+            <div class="form-group">
+                <label>Preço</label>
+                <input id="preco" type="number" step="0.01" placeholder="Ex: 55.00" required>
+            </div>
+
+            <button type="submit">Cadastrar</button>
+
+        </form>
+
+        <div id="msg"></div>
+
+    </div>
+
+</div>
+
+<script>
+document.getElementById('formProduto').addEventListener('submit', function(e){
+    e.preventDefault();
+
+    let codigo = document.getElementById('codigo').value;
+    let tipo = document.getElementById('tipo').value;
+    let descricao = document.getElementById('descricao').value;
+    let tamanho = document.getElementById('tamanho').value;
+
+    let precoInput = document.getElementById('preco').value;
+    let preco = precoInput.replace(',', '.');
+
+    fetch('http://localhost/tecelagem/api/cadastrar_produto.php',{
+        method:'POST',
+        headers:{'Content-Type':'application/json'},
+        body: JSON.stringify({
+            codigo: codigo,
+            tipo: tipo,
+            descricao: descricao,
+            tamanho: tamanho,
+            preco: preco
+        })
+    })
+    .then(res => res.json())
+    .then(data => {
+
+        if(data.ok){
+            document.getElementById('msg').innerText = "✅ Produto cadastrado com sucesso!";
+            document.getElementById('msg').style.color = "green";
+            document.getElementById('formProduto').reset();
+            document.getElementById('codigo').focus();
+        } else {
+            document.getElementById('msg').innerText = "❌ Erro ao cadastrar";
+            document.getElementById('msg').style.color = "red";
+        }
+
+    })
+    .catch(err => {
+        document.getElementById('msg').innerText = "❌ Erro ao cadastrar";
+        document.getElementById('msg').style.color = "red";
+        console.error(err);
+    });
+});
+</script>
+
+</body>
+</html>

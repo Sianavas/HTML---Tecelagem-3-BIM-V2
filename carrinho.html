@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Carrinho</title>
+
+<link rel="stylesheet" href="css/estilo.css">
+
+<style>
+.titulo {
+    color: white;
+    text-align: center;
+    margin-top: 100px;
+}
+
+.carrinho {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 20px;
+    margin-top: 30px;
+}
+
+.card-carrinho {
+    background: white;
+    padding: 15px;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+}
+
+.card-carrinho img {
+    width: 100%;
+    border-radius: 8px;
+    margin-top: 10px;
+}
+
+.qtd {
+    width: 60px;
+    padding: 5px;
+    margin-top: 5px;
+}
+
+.btn-excluir {
+    background: #dc3545;
+    margin-top: 10px;
+}
+
+.btn-finalizar {
+    margin-top: 20px;
+    font-size: 18px;
+}
+
+.total {
+    text-align: center;
+    margin-top: 30px;
+    font-size: 22px;
+    color: white;
+    font-weight: bold;
+}
+</style>
+
+</head>
+
+<body>
+
+<nav>
+    <a href="index.html">Home</a>
+    <a href="produtos.html">Produtos</a>
+    <a href="cadastro.html">Cadastrar Produtos</a>
+    <a href="carrinho.html">Carrinho</a>
+    <a href="contato.html">Contato</a>
+</nav>
+
+<h2 class="titulo">🛒 Seu Carrinho</h2>
+
+<div class="container">
+    <div id="lista" class="carrinho"></div>
+
+    <div id="total" class="total"></div>
+
+    <button class="btn-finalizar" onclick="finalizarCompra()">Finalizar Compra</button>
+</div>
+
+<script>
+
+function carregarCarrinho(){
+    fetch('http://localhost/tecelagem/api/listar_carrinho.php')
+    .then(r => r.json())
+    .then(data => {
+
+        let html = '';
+        let total = 0;
+
+        data.forEach(p => {
+
+            let subtotal = p.quantidade * p.preco;
+            total += subtotal;
+
+            html += `
+            <div class="card-carrinho">
+                <h3>${p.descricao}</h3>
+                <p><strong>Tamanho:</strong> ${p.tamanho}</p>
+
+                <p><strong>Quantidade:</strong></p>
+                <input class="qtd" type="number" value="${p.quantidade}" min="1"
+                    onchange="alterarQtd(${p.id}, this.value)">
+
+                <p><strong>Preço:</strong> R$ ${parseFloat(p.preco).toFixed(2)}</p>
+                <p><strong>Subtotal:</strong> R$ ${subtotal.toFixed(2)}</p>
+
+                ${p.logo ? `<img src="${p.logo}">` : ''}
+
+                <button class="btn-excluir" onclick="excluir(${p.id})">Excluir</button>
+            </div>
+            `;
+        });
+
+        document.getElementById('lista').innerHTML = html;
+        document.getElementById('total').innerText = "Total: R$ " + total.toFixed(2);
+    });
+}
+
+function alterarQtd(id, qtd){
+    fetch('http://localhost/tecelagem/api/alterar_qtd.php', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ id: id, quantidade: qtd })
+    })
+    .then(() => carregarCarrinho());
+}
+
+function excluir(id){
+    if(confirm("Deseja remover este item?")){
+        fetch('http://localhost/tecelagem/api/excluir_item.php', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ id: id })
+        })
+        .then(() => carregarCarrinho());
+    }
+}
+
+function finalizarCompra(){
+    alert("✅ Pedido finalizado com sucesso!");
+    
+    // opcional: limpar carrinho depois
+    fetch('http://localhost/tecelagem/api/limpar_carrinho.php')
+    .then(() => carregarCarrinho());
+}
+
+carregarCarrinho();
+
+</script>
+
+</body>
+</html>
